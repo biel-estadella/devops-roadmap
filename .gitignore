@@ -17,3 +17,9 @@ venv/
 # Logs y backups locales
 *.log
 *.tar.gz
+
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
