@@ -1,6 +1,6 @@
 # Ruta Práctica de DevOps
 
-Repositorio con mis proyectos progresivos de aprendizaje y práctica DevOps, ejecutados en local sobre **WSL2 (Ubuntu 22.04)**.
+Repositorio con mis proyectos progresivos de aprendizaje y práctica DevOps, ejecutados en local sobre **WSL2 (Ubuntu 24.04)**.
 
 ## Stack Principal
 
