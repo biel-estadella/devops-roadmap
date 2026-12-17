@@ -1,0 +1,35 @@
+---
+- name: Configuración automatizada de entorno DevOps local
+  hosts: local
+  become: yes
+
+  vars:
+    paquetes_base:
+      - curl
+      - htop
+      - jq
+      - tree
+    directorio_app: /opt/devops-ansible
+
+  tasks:
+    - name: Actualizar caché de apt e instalar paquetes base
+      ansible.builtin.apt:
+        name: "{{ paquetes_base }}"
+        state: present
+        update_cache: yes
+
+    - name: Asegurar que el directorio de la app existe
+      ansible.builtin.file:
+        path: "{{ directorio_app }}"
+        state: directory
+        owner: biel
+        group: biel
+        mode: '0755'
+
+    - name: Crear archivo de estado de la configuración
+      ansible.builtin.copy:
+        dest: "{{ directorio_app }}/estado.txt"
+        content: "Servidor configurado con Ansible por biel-estadella.\n"
+        owner: biel
+        group: biel
+        mode: '0644'
